@@ -1,0 +1,39 @@
+search:
+  batch_size_per_source: 50        # 每源最大条数（演示模式）
+  time_range: null                 # null = 不限时间；或 "2020,2025"
+  jurisdictions: []                # 空列表 = 全球不限；或 ["US","EP","CN","WO"]
+  relevance_threshold: 0.6         # LLM 相关性打分阈值（0–1）
+  languages: ["en", "zh"]         # 检索语言
+
+llm:
+  provider: openai                 # openai | ollama | anthropic
+  model: gpt-4o
+  temperature: 0.1
+  max_tokens: 2000
+  batch_size: 10                   # 每批并发 LLM 调用数
+
+ops_api:
+  base_url: https://ops.epo.org/3.2/rest-services
+  token_url: https://ops.epo.org/3.2/auth/accesstoken
+  rate_limit_per_minute: 30        # OPS 免费账户限制
+  page_size: 25                    # OPS 每页最大结果数
+
+scraping:
+  min_delay_seconds: 2.0
+  max_delay_seconds: 5.0
+  max_retries: 3
+  timeout_seconds: 30
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+
+storage:
+  db_path: data/methylation_patents.db
+  output_dir: output/
+  pdf_dir: data/pdfs/
+  sequence_dir: data/sequences/
+
+logging:
+  level: INFO
+  file: data/agent_run.log

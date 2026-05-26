@@ -1,0 +1,43 @@
+# LangGraph / LangChain
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-openai>=0.2.0
+langchain-anthropic>=0.2.0
+
+# LLM 客户端
+openai>=1.40.0
+anthropic>=0.34.0
+
+# 网页爬取
+playwright>=1.45.0
+httpx>=0.27.0
+beautifulsoup4>=4.12.0
+lxml>=5.2.0
+
+# 数据模型与验证
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+
+# 数据库
+sqlalchemy>=2.0.0
+
+# 数据处理与导出
+pandas>=2.2.0
+openpyxl>=3.1.0
+scikit-learn>=1.5.0    # TF-IDF 同族候补
+
+# 工具
+python-dotenv>=1.0.0
+pyyaml>=6.0.0
+tenacity>=8.3.0        # 重试/指数退避
+rich>=13.7.0           # CLI 进度显示
+click>=8.1.0           # CLI 参数解析
+aiohttp>=3.9.0         # 异步 HTTP
+
+# 序列表解析
+biopython>=1.83        # ST.25 序列解析
+
+# 测试
+pytest>=8.2.0
+pytest-asyncio>=0.23.0
+responses>=0.25.0      # HTTP mock
